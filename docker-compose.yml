@@ -1,0 +1,34 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: db-hatergotchi
+    environment:
+      POSTGRES_USER: ${DB_USER:-hatergotchi}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-hatergotchi}
+      POSTGRES_DB: ${DB_NAME:-hatergotchi}
+    ports:
+      - "${DB_PORT_PUBLISH:-5432}:5432"
+    volumes:
+      - hatergotchi_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-hatergotchi} -d ${DB_NAME:-hatergotchi}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  bot:
+    build: .
+    container_name: bot-hatergotchi
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      PGUSER: ${DB_USER:-hatergotchi}
+      PGPASSWORD: ${DB_PASSWORD:-hatergotchi}
+    restart: unless-stopped
+
+volumes:
+  hatergotchi_pg:

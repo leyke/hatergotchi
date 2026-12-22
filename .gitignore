@@ -1,0 +1,26 @@
+# Go build artifacts
+*.so
+*.test
+*.out
+*.prof
+
+# Project binaries and build directories
+/bot
+/hatergotchi
+/bin/
+/build/
+/dist/
+
+# Go workspace files
+go.work
+go.work.sum
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
